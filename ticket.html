@@ -5,52 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <title>تذكرتك · 9U Team</title>
-<style>
-  :root{
-    --ink:#0C1720; --teal:#0A3733; --gold:#E9B872; --sand:#EFE3CB; --line:#E3D2B4; --paper:#FFFDF8;
-    --ff:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
-    --ff-num:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:#0A3733;color:var(--ink);font-family:var(--ff);
-       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
-  .card{width:100%;max-width:720px;background:var(--paper);border-radius:22px;overflow:hidden;
-        box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-  .top{background:linear-gradient(160deg,#0A3733,#12524a);color:#fff;padding:22px 24px;position:relative}
-  .top:after{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;bottom:-14px;height:28px;
-             background:radial-gradient(circle at 14px -6px,transparent 14px,var(--paper) 15px) repeat-x;
-             background-size:28px 28px}
-  .brand{font-weight:800;font-size:15px;letter-spacing:1px;opacity:.85}
-  .trip{font-size:clamp(20px,3.4vw,28px);font-weight:800;margin:6px 0 2px}
-  .when{font-size:13px;opacity:.8}
-  .body{padding:26px 24px 10px}
-  .code{font-family:var(--ff-num);font-size:clamp(26px,6vw,40px);font-weight:800;color:var(--teal);
-        letter-spacing:3px;text-align:center;margin:6px 0 4px}
-  .code-lbl{text-align:center;font-size:12px;color:#6b7a80;letter-spacing:1px;margin-bottom:18px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  td{padding:10px 6px;border-bottom:1px dashed var(--line);vertical-align:top}
-  td.k{color:#6b7a80;width:38%;white-space:nowrap}
-  td.v{font-weight:700;color:var(--ink)}
-  .v.num{font-family:var(--ff-num);direction:ltr;text-align:end}
-  .paid{margin:18px 0 6px;padding:14px 16px;border-radius:14px;background:var(--sand);
-        display:flex;justify-content:space-between;align-items:center;font-weight:800}
-  .paid small{font-weight:600;color:#6b7a80;font-size:12px}
-  .foot{padding:14px 24px 24px;font-size:12px;color:#6b7a80;line-height:1.8}
-  .bar{display:flex;gap:10px;padding:0 24px 22px}
-  .btn{flex:1;padding:14px;border:0;border-radius:14px;font-family:var(--ff);font-weight:800;font-size:15px;cursor:pointer}
-  .btn.pri{background:var(--teal);color:#fff}
-  .btn.gh{background:var(--sand);color:var(--teal)}
-  .msg{padding:40px 24px;text-align:center;font-size:16px;line-height:1.9}
-  .msg b{display:block;font-size:20px;margin-bottom:8px;color:var(--teal)}
-  @media print{
-    body{background:#fff;padding:0;display:block}
-    .card{box-shadow:none;border-radius:0;max-width:none}
-    .bar,.noprint{display:none !important}
-    .top{background:#0A3733 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .paid{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    @page{size:A4;margin:12mm}
-  }
-</style>
+<link rel="stylesheet" href="c0a1335328.css">
 </head>
 <body>
 <div class="card">
@@ -61,90 +16,6 @@
   </div>
   <div id="slot"><div class="msg">بنحمّل تذكرتك…</div></div>
 </div>
-<script>
-(function () {
-  var URL_BASE = "https://eafxeqsmibltyfvxrszo.supabase.co";
-  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVhZnhlcXNtaWJsdHlmdnhyc3pvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NDM1NzEsImV4cCI6MjExMjUxOTU3MX0.VldJQnb4xTB6_HaWJbvllqQS-3VkUUyOYtygHP22CLY";
-  var slot = document.getElementById("slot");
-
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-    });
-  }
-  function money(n) { return String(n == null ? "" : n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
-  function dt(iso) {
-    if (!iso) return "—";
-    try {
-      var d = new Date(iso);
-      return d.toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" });
-    } catch (e) { return iso.slice(0, 16).replace("T", " "); }
-  }
-  function fail(title, sub) {
-    slot.innerHTML = '<div class="msg"><b>' + esc(title) + '</b>' + esc(sub || "") + "</div>";
-  }
-
-  var tok = "";
-  try { tok = new URLSearchParams(location.search).get("t") || ""; } catch (e) { tok = ""; }
-  if (tok.length < 20) { fail("اللينك مش كامل", "افتح اللينك اللي وصلك في الرسالة زي ما هو، من غير ما تقص منه حاجة."); return; }
-
-  fetch(URL_BASE + "/rest/v1/rpc/ticket_by_token", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "apikey": KEY, "Authorization": "Bearer " + KEY },
-    body: JSON.stringify({ p_token: tok })
-  }).then(function (r) { return r.json(); }).then(function (d) {
-    if (!d || !d.ok) { fail("مفيش تذكرة باللينك ده", (d && d.error) || "اتأكد إن اللينك كامل، أو كلّم فريق 9U."); return; }
-
-    var rows = [
-      ["الاسم", esc(d.name)],
-      ["الرقم القومي", '<span class="num">' + esc(d.national_id || "—") + "</span>"],
-      ["الكلية", esc(d.faculty || "—")],
-      ["الفرقة", esc(d.year || "—")],
-      ["الموبايل", '<span class="num">' + esc(d.phone || "—") + "</span>"],
-      ["عدد التذاكر", esc(d.quantity || 1)],
-      ["كود الطلب", '<span class="num">' + esc(d.order || "") + "</span>"],
-      ["اتدفعت في", esc(dt(d.paid_at))]
-    ];
-    var html = "";
-    html += '<div class="body">';
-    html += '<div class="code">' + esc(d.ticket) + "</div>";
-    html += '<div class="code-lbl">كود التذكرة · بيتأكد بيه عند البوابة</div>';
-    html += "<table>";
-    for (var i = 0; i < rows.length; i++) {
-      html += '<tr><td class="k">' + rows[i][0] + '</td><td class="v">' + rows[i][1] + "</td></tr>";
-    }
-    html += "</table>";
-    html += '<div class="paid"><span>المبلغ المدفوع</span><span>' + money(d.amount) + ' <small>جنيه</small></span></div>';
-    html += "</div>";
-    html += '<div class="foot">';
-    html += "التحويل اتدفع على محفظة <b>" + esc(d.pay_to || "—") + "</b> واتأكد لوحده من رسالة التحويل.<br>";
-    html += "التذكرة دي شخصية، ومحدش يقدر يفتحها غيرك باللينك ده. لو حد تاني عنده نفس الكود، الكود الأول هو الصح.<br>";
-    html += "بتأكيد الحضور: اللي على البوابة بيمسح الكود ويطلع اسمك. ";
-    html += "</div>";
-    html += '<div class="bar noprint">';
-    html += '<button class="btn pri" id="printBtn" type="button">اطبع / احفظ PDF</button>';
-    html += '<button class="btn gh" id="copyBtn" type="button">انسخ اللينك</button>';
-    html += "</div>";
-
-    slot.innerHTML = html;
-
-    var pb = document.getElementById("printBtn");
-    if (pb) pb.addEventListener("click", function () { window.print(); });
-    var cb = document.getElementById("copyBtn");
-    if (cb) cb.addEventListener("click", function () {
-      try {
-        navigator.clipboard.writeText(location.href).then(function () {
-          cb.textContent = "اتنسخ ✓";
-          setTimeout(function () { cb.textContent = "انسخ اللينك"; }, 1600);
-        });
-      } catch (e) { cb.textContent = "انسخه من فوق"; }
-    });
-
-    if (/[?&]print=1/.test(location.search)) setTimeout(function () { window.print(); }, 600);
-  }).catch(function (e) {
-    fail("مشكلة في الاتصال", "جرّب تحدّث الصفحة. " + (e && e.message ? e.message : ""));
-  });
-})();
-</script>
+<script src="78edba2ab0.js"></script>
 </body>
 </html>

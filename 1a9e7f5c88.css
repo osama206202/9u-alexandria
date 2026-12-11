@@ -1,0 +1,7 @@
+@media print{
+  .nav,.footer,.mobcta,.preload,.marquee,.gallery{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  a{color:#000!important;text-decoration:underline}
+  .sec{padding:12px 0!important}
+  img{max-width:100%!important;page-break-inside:avoid}
+}
