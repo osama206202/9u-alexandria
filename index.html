@@ -1207,11 +1207,11 @@ body.pl-lock{ overflow:hidden; }
         </button>
         <p class="pay-note">
           <svg class="i"><use href="#i-info"/></svg>
-          <span>هتفتح بوابة الدفع في تاب جديد. الحجز مش بيتأكد غير بعد ما الدفع ينجح، والسعر شامل كل حاجة مكتوبة فوق.</span>
+          <span>هتسجّل بياناتك، وبعدها يظهرلك رقم المحفظة والمبلغ اللي تحوّلهم. الحجز بيتأكد لوحده أول ما التحويل يوصل، والسعر شامل كل حاجة مكتوبة فوق.</span>
         </p>
         <div class="form-ok" id="formOk">
           <svg class="i"><use href="#i-check"/></svg>
-          <span id="formOkTxt">تمام، البيانات سليمة. لو بوابة الدفع مفتحتش لوحدها، اضغط على الزر تاني.</span>
+          <span id="formOkTxt">تمام، البيانات سليمة. بعد التسجيل هيظهرلك رقم المحفظة والمبلغ اللي تحوّلهم.</span>
         </div>
       </form>
 
@@ -1244,7 +1244,7 @@ body.pl-lock{ overflow:hidden; }
       </ol>
       <div class="p9-paybox">
         <div class="p9-paybox-h">حوّل المبلغ على الرقم ده</div>
-        <div class="p9-wallet" id="p9PayTo">0100 000 0000</div>
+        <div class="p9-wallet" id="p9PayTo">01029068465</div>
         <button class="p9-copy" type="button" id="p9Copy">انسخ الرقم</button>
       </div>
       <p class="p9-note">حوّل من <b>نفس رقم الموبايل</b> اللي كتبته في الفورم. المطابقة بتحصل بالمبلغ + رقم اللي حوّل، فلو حوّلت من رقم تاني مش هتتأكد لوحدها.</p>
@@ -1317,7 +1317,7 @@ body.pl-lock{ overflow:hidden; }
     <div class="faq-list rv">
       <details>
         <summary>الدفع بيتم إزاي؟ وأقدر أدفع كاش؟ <span class="plus"><svg class="i"><use href="#i-plus"/></svg></span></summary>
-        <p>الدفع أونلاين من نفس الصفحة دي على بوابة الدفع (فيزا، ماستركارد، أو محفظة موبايل). مفيش كاش، والحجز بيقفل 16 ديسمبر.</p>
+        <p>بتحوّل المبلغ من محفظتك (فودافون كاش أو أي محفظة موبايل) على رقم المحفظة اللي بيظهرلك بعد ما تسجّل، والتحويل بيتأكد لوحده في خلال دقيقة، والتذكرة بتطلع باسمك وبتوصلك على إيميلك. لو حصلت مشكلة في التحويل، ابعتلنا صورة التحويل على رقم الفريق. مفيش كاش، والحجز بيقفل 16 ديسمبر.</p>
       </details>
       <details>
         <summary>لو حجزت ومقدرتش أروح، الفلوس بترجع؟ <span class="plus"><svg class="i"><use href="#i-plus"/></svg></span></summary>
@@ -1369,8 +1369,8 @@ body.pl-lock{ overflow:hidden; }
         </div>
         <div>
           <h4>كلّمنا</h4>
-          <a href="#book" id="footPhone">0100 000 0000</a>
-          <a href="#book" id="footMail">trip@example.com</a>
+          <a href="#book" id="footPhone">01029068465</a>
+          <a href="#book" id="footMail">osama206202@gmail.com</a>
           <a href="#book">اللوكيشن هيتبعتلك قبل الرحلة</a>
         </div>
       </div>
@@ -1430,13 +1430,12 @@ const CONFIG = {
   price: 2350,            /* سعر التذكرة للفرد بالجنيه */
 
   /* --- بيانات التواصل (بتظهر في الفوتر) --- */
-  contactPhone: "0100 000 0000",
-  contactEmail: "trip@example.com",
+  contactPhone: "01029068465",
+  contactEmail: "osama206202@gmail.com",
 
-  /* --- رابط بوابة الدفع ---
-     ده مكان مؤقت. بدّله برابط بوابة الدفع الحقيقية بتاعتك.
-     الزرار بيفتح الرابط ده في تاب جديد بعد ما الفورم يتحقق. */
-  paymentUrl: "https://pay.example.com/REPLACE-WITH-YOUR-GATEWAY-LINK",
+  /* --- مفيش بوابة دفع ---
+     الدفع تحويل على المحفظة، والتأكيد بيحصل على السيرفر أول ما التحويل يوصل. */
+  paymentUrl: "",
   /* --- سوبابيز: قاعدة بيانات الطلبات والدفع التلقائي ---------------
      حط هنا Project URL والمفتاح العام (anon public) من:
      Supabase → Settings → API
@@ -1445,7 +1444,7 @@ const CONFIG = {
   supabaseUrl: "https://eafxeqsmibltyfvxrszo.supabase.co",
   supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVhZnhlcXNtaWJsdHlmdnhyc3pvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NDM1NzEsImV4cCI6MjExMjUxOTU3MX0.VldJQnb4xTB6_HaWJbvllqQS-3VkUUyOYtygHP22CLY",
   /* رقم المحفظة اللي الفلوس بتوصل عليه — بيتقري من السيرفر، وده احتياطي بس */
-  payTo: "0100 000 0000",
+  payTo: "01029068465",
 
 
   /* --- شريط الحاجات المتحرك تحت الهيرو --- */
@@ -2290,7 +2289,7 @@ const CONFIG = {
   })();
 
   /* ------------------------------------------------------------------
-     الفورم: تحقق من البيانات وفتح بوابة الدفع
+     الفورم: تحقق من البيانات وتسجيل الطلب
      ------------------------------------------------------------------ */
   var form = $("#bookForm");
   var fields = {
@@ -2362,10 +2361,10 @@ const CONFIG = {
         return;
       }
       var nameVal = fields.name.el.value.trim().replace(/\s+/g, " ");
-      $("#formOkTxt").textContent = "تمام يا " + nameVal.split(" ")[0] + "، بنوديك على بوابة الدفع. الحجز بيبقى مؤكد بعد ما الدفع ينجح.";
+      $("#formOkTxt").textContent = "تمام يا " + nameVal.split(" ")[0] + "، بنسجّل حجزك دلوقتي. تحت هتلاقي رقم المحفظة والمبلغ، حوّلهم والتذكرة تطلع لوحدها.";
       ok.classList.add("show");
       /* لو سوبابيز متظبطة، الطلب بيتسجل على السيرفر والصفحة تفضل مستنية التحويل.
-         لو لسه فاضية، بنرجع لفتح بوابة الدفع القديمة. */
+         لو السيرفر مش جاهز، بنقول للطالب يستنى ويجرّب تاني. */
       if (window.PAY9U && PAY9U.ready()) {
         PAY9U.submit({
           name: nameVal,
@@ -2376,10 +2375,8 @@ const CONFIG = {
           qty: parseInt(($("#inQty") && $("#inQty").value) || "1", 10) || 1
         });
       } else {
-        var win = window.open(CONFIG.paymentUrl, "_blank", "noopener");
-        if (!win) {
-          $("#formOkTxt").textContent = "المتصفح منع فتح التاب الجديد. اسمح بالنوافذ المنبثقة، أو اضغط الزر تاني.";
-        }
+        ok.classList.remove("show");
+        $("#formOkTxt").textContent = "في مشكلة في الاتصال بالسيرفر. استنى لحظة وجرّب تاني، أو كلّمنا على رقم الفريق اللي تحت.";
       }
     });
   }
