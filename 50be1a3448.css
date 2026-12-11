@@ -275,6 +275,34 @@ body.pl-lock{ overflow:hidden; }
 .pl-bar i{ display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--gold),var(--gold-2)); transition:width .28s ease; }
 .pl-num{ display:flex; justify-content:space-between; align-items:center; font-size:12px; color:rgba(255,255,255,.55); font-family:var(--ff-num); }
 
+/* ---------- على الموبايل: نسخة أخف شوية، نفس العرض بالكامل ---------- */
+@media (max-width: 899px){
+  :root{ --pad: clamp(16px, 4.4vw, 64px); }
+  body{ font-size:16px; }
+  .hero h1{ font-size:clamp(38px, 9.8vw, 46px); }
+  .hero-sub{ font-size:14px; }
+  .hero-kicker, .hero-note{ font-size:12px; }
+  .sec{ padding-block:clamp(50px, 13vw, 96px); }
+  .sec-head{ margin-bottom:clamp(26px, 7vw, 44px); }
+  .sec-head h2{ font-size:clamp(25px, 6.7vw, 34px); }
+  .sec-head p{ font-size:15.5px; margin-top:12px; }
+  .place h3{ font-size:17.5px; }
+  .place p{ font-size:14.5px; }
+  .inc-list li{ font-size:14px; }
+  .team-lead h3{ font-size:21.5px; }
+  .form-card{ padding:18px; }
+  .field label{ font-size:13px; }
+  .field input,.field select{ font-size:15px; padding:11px 13px; }
+  .p9-card{ padding:16px; }
+  .p9 input,.p9 select{ font-size:14.5px; padding:11px 13px; }
+  .g-grid{ column-gap:12px; }
+  .shot{ width:min(100%, 94%); margin-inline:auto; margin-bottom:12px; }
+  .shot figcaption{ font-size:12px; padding:30px 14px 12px; }
+  .mobile-bar{ padding:9px 14px; }
+  .mobile-bar .p b{ font-size:16px; }
+  .mobile-bar a{ padding:10px 18px; font-size:13.5px; }
+}
+
 /* ---------- على اللابتوب: الصفحة عمود بعرض موبايل في النص ---------- */
 @media (min-width: 900px){
   html{ background:#0b151a; }
