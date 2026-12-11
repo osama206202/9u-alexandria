@@ -191,7 +191,7 @@ details p{ padding:0 4px 20px; font-size:14.5px; color:rgba(12,23,32,.68); max-w
   .shot svg{ transition:none; }
 }
 
-/* ---------- سطر العد التنازلي تحت كلام الهيرو ---------- */
+/* ---------- سطر «بادر بالحجز» تحت كلام الهيرو ---------- */
 .hero-note{
   display:inline-flex; align-items:center; gap:9px;
   margin-top:22px; padding:8px 14px;
