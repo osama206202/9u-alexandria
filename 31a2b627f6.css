@@ -282,6 +282,10 @@ body.pl-lock{ overflow:hidden; }
   }
   #preload{ inset:auto; left:50%; top:0; bottom:0; width:480px; transform:translateX(-50%); }
   .hero-media video{ max-width:480px; }
+  /* المقاسات تتبع عرض العمود مش عرض الشاشة، عشان الكلام الكبير ميتقطعش */
+  body{ --pad:18px; }
+  .hero h1{ font-size:clamp(40px, 8.6vw, 54px); }
+  .sec-head h2{ font-size:clamp(26px, 5.4vw, 36px); }
 }
 
 
