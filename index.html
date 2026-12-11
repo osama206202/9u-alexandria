@@ -512,23 +512,6 @@ ul,ol{ padding:0; list-style:none; }
 .inc-col.no .inc-list li .i{ color:rgba(12,23,32,.3); }
 @media (max-width:760px){ .inc-grid{ grid-template-columns:1fr; gap:34px; } }
 
-/* ---------- أرقام ---------- */
-.stats{
-  background:var(--gold);
-  color:#1b1205;
-  padding-block:clamp(34px,4.6vw,54px);
-}
-.stats-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-.stat b{
-  display:block; font-family:var(--ff-num);
-  font-size:clamp(30px,4.4vw,48px); font-weight:800; line-height:1;
-  margin-bottom:7px;
-}
-.stat span{ font-size:13px; font-weight:700; opacity:.72; }
-@media (max-width:700px){
-  .stats-grid{ grid-template-columns:1fr 1fr; gap:22px 18px; }
-}
-
 /* ---------- كلام الطلبة ---------- */
 .quotes{ background:var(--ink); color:#fff; }
 .quotes .kicker{ color:var(--gold-2); }
@@ -1083,13 +1066,6 @@ body.pl-lock{ overflow:hidden; }
   </div>
 </section>
 
-<!-- ============ أرقام ============ -->
-<div class="stats">
-  <div class="wrap">
-    <div class="stats-grid rv" id="statsGrid"></div>
-  </div>
-</div>
-
 <!-- ============ كلام الطلبة ============ -->
 <section class="sec quotes">
   <div class="wrap">
@@ -1488,8 +1464,7 @@ const CONFIG = {
     lead: {
       role: "قايد الفريق",
       art: "teamlead",
-      src: "team-lead.jpg",
-      quote: "الرحلة دي بنعملها كل سنة، وأهم حاجة عندنا إن كل واحد يرجع بيته وهو مبسوط ومبسوط إنه جاي. أي مشكلة، حد من الفريق موجود على الرقم ده 24 ساعة."
+      src: "team-lead.jpg"
     },
     /* الأدوار — كل دور له أيقونة وشرح قصير */
     roles: [
@@ -1517,13 +1492,6 @@ const CONFIG = {
     ]
   },
 
-  /* --- أرقام بتظهر في الشريط الأصفر --- */
-  stats: [
-    { value: "12", label: "ساعة برة البيت" },
-    { value: "3", label: "مفاجآت مستنياك" },
-    { value: "4", label: "سنين بنعمل الرحلة دي" }
-  ],
-
   /* --- كلام من رحلات فاتت (من غير أسماء) --- */
   quotes: [
     {
@@ -1547,37 +1515,17 @@ const CONFIG = {
      وبعدها الكود بيرسم الصورة بدل الرسمة لوحده. */
   gallery: [
     { caption: "على المركب في إسكندرية", meta: "رحلة السنة اللي فاتت", src: "gallery-01.jpg" },
-    { caption: "", meta: "", src: "gallery-02.jpg" },
-    { caption: "", meta: "", src: "gallery-03.jpg" },
-    { caption: "", meta: "", src: "gallery-04.jpg" },
     { caption: "", meta: "", src: "gallery-05.jpg" },
     { caption: "قعدة المركب", meta: "وسط البحر", src: "gallery-06.jpg" },
-    { caption: "", meta: "", src: "gallery-07.jpg" },
-    { caption: "", meta: "", src: "gallery-08.jpg" },
-    { caption: "", meta: "", src: "gallery-09.jpg" },
     { caption: "", meta: "", src: "gallery-10.jpg" },
     { caption: "قلعة قايتباي", meta: "إسكندرية", src: "gallery-11.jpg" },
-    { caption: "", meta: "", src: "gallery-12.jpg" },
-    { caption: "", meta: "", src: "gallery-13.jpg" },
     { caption: "", meta: "", src: "gallery-14.jpg" },
-    { caption: "", meta: "", src: "gallery-15.jpg" },
-    { caption: "", meta: "", src: "gallery-16.jpg" },
-    { caption: "", meta: "", src: "gallery-17.jpg" },
     { caption: "جولة المكتبة", meta: "إسكندرية", src: "gallery-18.jpg" },
-    { caption: "", meta: "", src: "gallery-19.jpg" },
-    { caption: "", meta: "", src: "gallery-20.jpg" },
     { caption: "", meta: "", src: "gallery-21.jpg" },
-    { caption: "", meta: "", src: "gallery-22.jpg" },
     { caption: "المتحف", meta: "إسكندرية", src: "gallery-23.jpg" },
-    { caption: "", meta: "", src: "gallery-24.jpg" },
-    { caption: "", meta: "", src: "gallery-25.jpg" },
     { caption: "", meta: "", src: "gallery-26.jpg" },
-    { caption: "البنات على المركب", meta: "أحلى جزء", src: "gallery-27.jpg" },
-    { caption: "", meta: "", src: "gallery-28.jpg" },
-    { caption: "", meta: "", src: "gallery-29.jpg" },
-    { caption: "", meta: "", src: "gallery-30.jpg" },
-    { caption: "", meta: "", src: "gallery-31.jpg" },
-    { caption: "", meta: "", src: "gallery-32.jpg" }
+    { caption: "البنات على المركب", meta: "أحلى جزء", src: "gallery-28.jpg" },
+    { caption: "", meta: "", src: "gallery-30.jpg" }
   ]
 };
 /* ==================== نهاية الإعدادات ==================== */
@@ -1968,7 +1916,6 @@ const CONFIG = {
       : '<div class="team-lead-art">' + artSVG(lead.art) + "</div>") +
     "<div>" +
     "<h3>" + lead.role + "</h3>" +
-    "<blockquote>" + lead.quote + "<footer>" + CONFIG.teamName + "</footer></blockquote>" +
     "</div>";
 
   $("#teamList").innerHTML = CONFIG.team.roles.map(function (r) {
@@ -1982,11 +1929,6 @@ const CONFIG = {
   /* داخل / برا السعر */
   $("#incYes").innerHTML = CONFIG.includes.yes.map(function (t) { return "<li>" + icon("check") + "<span>" + t + "</span></li>"; }).join("");
   $("#incNo").innerHTML = CONFIG.includes.no.map(function (t) { return "<li>" + icon("x") + "<span>" + t + "</span></li>"; }).join("");
-
-  /* الأرقام */
-  $("#statsGrid").innerHTML = CONFIG.stats.map(function (s) {
-    return '<div class="stat"><b>' + s.value + "</b><span>" + s.label + "</span></div>";
-  }).join("");
 
   /* كلام الطلبة */
   $("#quotesGrid").innerHTML = CONFIG.quotes.map(function (q) {
