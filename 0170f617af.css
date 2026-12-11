@@ -1,3 +1,10 @@
+:13.5px; font-weight:800; display:block; }
+.q .who span{ font-size:11.5px; color:rgba(255,255,255,.5); display:block; }
+@media (max-width:860px){
+  .q-grid{ grid-template-columns:1fr; }
+  .q:nth-child(2),.q:nth-child(3){ margin-top:0; }
+}
+
 /* ---------- جاليري الحفلات ---------- */
 .gallery{ background:var(--cream-2); }
 .g-grid{ columns:3; column-gap:14px; }
