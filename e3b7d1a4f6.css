@@ -1,6 +1,0 @@
-:root{--dm-bg:#0b1418;--dm-ink:#e8eef0}
-@media (prefers-color-scheme:dark){
-  .dm-ready{background:var(--dm-bg);color:var(--dm-ink)}
-  .dm-ready .card{background:#101c21;border-color:rgba(255,255,255,.08)}
-  .dm-ready .btn{filter:saturate(1.05)}
-}
