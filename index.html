@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0C1720">
 <link rel="stylesheet" href="96a8b2b65f.css">
 <link rel="stylesheet" href="f4cbee3d89.css">
-<link rel="stylesheet" href="50be1a3448.css">
+<link rel="stylesheet" href="76af3aea8d.css">
 <link rel="stylesheet" href="3cfa83c90b.css">
 </head>
 <body>
@@ -35,6 +35,7 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.8l6.1-.7z"/></symbol>
   <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 8c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 14c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></symbol>
@@ -214,6 +215,8 @@
       <p>الحجز مبيكملش غير لما التحويل يوصل. بعدها قم بطباعه التذكره واحضارها + الكارنيه اثناء التحرك</p>
     </div>
 
+    <p class="book-hint"><svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg><span>اذا اردت ان تقوم بالدفع بطريق اخري تواصل مع الدعم في الاسفل</span></p>
+
     <div class="book-grid">
       <form class="form-card rv" id="bookForm" novalidate>
         <div class="field" id="f-name">
@@ -304,13 +307,14 @@
         <h3><svg class="i"><use href="#i-ticket"/></svg> ملخص حجزك</h3>
         <div class="sum-line"><span>الرحلة</span><b id="sumTrip">رحلة الإسكندرية</b></div>
         <div class="sum-line"><span>التاريخ</span><b id="sumDate">السبت 19 ديسمبر 2026</b></div>
+        <div class="sum-line"><span>آخر ميعاد للحجز</span><b>الثلاثاء 15 ديسمبر 2026</b></div>
         <div class="sum-line"><span>المدة</span><b id="sumDays">يوم واحد</b></div>
         <div class="sum-line"><span>التجمع</span><b id="sumMeet">التحرك · 6 الصبح</b></div>
         <div class="sum-line"><span>سعر الفرد</span><b id="sumPrice">2,350 جنيه</b></div>
         <div class="sum-total"><span>الإجمالي</span><b><span id="sumTotal">2,350</span> <small>جنيه</small></b></div>
         <p class="sum-note">السعر للفرد وشامل التحركات ورسوم الدخول فقط</p>
         <p class="sum-note">المصاريف الخارجيه علي حساب الطالب</p>
-        <div class="sum-deadline" id="sumDeadline">آخر ميعاد للحجز: 16 ديسمبر 2026</div>
+        <div class="sum-deadline" id="sumDeadline">آخر ميعاد للحجز: 15 ديسمبر 2026</div>
       </aside>
     </div>
   </div>
@@ -403,11 +407,11 @@
     <div class="faq-list rv">
       <details>
         <summary>الدفع بيتم إزاي؟ وأقدر أدفع كاش؟ <span class="plus"><svg class="i"><use href="#i-plus"/></svg></span></summary>
-        <p>بتحوّل المبلغ من محفظتك (فودافون كاش أو أي محفظة موبايل) على رقم المحفظة اللي بيظهرلك بعد ما تسجّل، والتحويل بيتأكد لوحده في خلال دقيقة، والتذكرة بتطلع باسمك وبتوصلك على إيميلك. لو حصلت مشكلة في التحويل، ابعتلنا صورة التحويل على رقم الفريق. مفيش كاش، والحجز بيقفل 16 ديسمبر.</p>
+        <p>بتحوّل المبلغ من محفظتك (فودافون كاش أو أي محفظة موبايل) على رقم المحفظة اللي بيظهرلك بعد ما تسجّل، والتحويل بيتأكد لوحده في خلال دقيقة، والتذكرة بتطلع باسمك وبتوصلك على إيميلك. لو حصلت مشكلة في التحويل، ابعتلنا صورة التحويل على رقم الفريق. مفيش كاش، والحجز بيقفل 15 ديسمبر.</p>
       </details>
       <details>
         <summary>لو حجزت ومقدرتش أروح، الفلوس بترجع؟ <span class="plus"><svg class="i"><use href="#i-plus"/></svg></span></summary>
-        <p>لو بلغتنا قبل 16 ديسمبر، الفلوس ترجع كاملة ما عدا 10% مصاريف إدارية. بعد كده تقدر تنقل حجزك لزميل مكانك، وهو هيشكرك.</p>
+        <p>لو بلغتنا قبل 15 ديسمبر، الفلوس ترجع كاملة ما عدا 10% مصاريف إدارية. بعد كده تقدر تنقل حجزك لزميل مكانك، وهو هيشكرك.</p>
       </details>
       <details>
         <summary>رايحين فين بالظبط؟ <span class="plus"><svg class="i"><use href="#i-plus"/></svg></span></summary>
@@ -473,7 +477,7 @@
   <div class="p"><b id="barPrice">2,350</b> <span>جنيه للفرد</span></div>
   <a href="#book"><svg class="i"><use href="#i-arrow"/></svg> احجز دلوقتي</a>
 </div>
-<script src="b8b56bc204.js"></script>
+<script src="19627fb6ca.js"></script>
 
 <script src="b5ec0b27c8.js"></script>
 </body>
