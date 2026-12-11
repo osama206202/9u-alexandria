@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0C1720">
 <link rel="stylesheet" href="96a8b2b65f.css">
 <link rel="stylesheet" href="82e3050ccb.css">
-<link rel="stylesheet" href="3834d9c1da.css">
+<link rel="stylesheet" href="6fb282108f.css">
 <link rel="stylesheet" href="3cfa83c90b.css">
 </head>
 <body>
@@ -197,18 +197,6 @@
   </div>
 </section>
 
-<!-- ============ كلام الطلبة ============ -->
-<section class="sec quotes">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker"><svg class="i"><use href="#i-quote"/></svg> كلام الطلبة</span>
-      <h2>اللي راحوا السنة اللي فاتت قالوا إيه</h2>
-      <p>دي رسايل من جروب الرحلة القديم، منزّلها زي ما هي.</p>
-    </div>
-    <div class="q-grid rv" id="quotesGrid"></div>
-  </div>
-</section>
-
 <!-- ============ صور حفلات قديمة ============ -->
 <section class="sec gallery" id="gallery">
   <div class="wrap">
@@ -252,26 +240,21 @@
           </div>
         </div>
 
-        <div class="form-row">
-          <div class="field" id="f-uid">
-            <label for="inUid"><svg class="i"><use href="#i-id"/></svg> الرقم الجامعي <em>*</em></label>
-            <input id="inUid" name="uid" type="text" dir="ltr" inputmode="numeric" placeholder="20231234" maxlength="12" style="text-align:end" />
-            <span class="msg" id="e-uid"></span>
-          </div>
-          <div class="field" id="f-fac">
-            <label for="inFac"><svg class="i"><use href="#i-pin"/></svg> الكلية <em>*</em></label>
-            <select id="inFac" name="fac">
-              <option value="">اختار كليتك</option>
-              <option>الهندسة</option>
-              <option>علوم الحاسب</option>
-              <option>إدارة الأعمال</option>
-              <option>الصيدلة</option>
-              <option>طب الفم والأسنان</option>
-              <option>العلاج الطبيعي</option>
-              <option>الإعلام والفنون</option>
-            </select>
-            <span class="msg" id="e-fac"></span>
-          </div>
+        <div class="field" id="f-fac">
+          <label for="inFac"><svg class="i"><use href="#i-pin"/></svg> الكلية <em>*</em></label>
+          <input id="inFac" name="fac" type="text" placeholder="اكتب اسم كليتك" maxlength="60" autocomplete="off" list="facList" />
+          <datalist id="facList">
+            <option value="الهندسة"></option>
+            <option value="الطب"></option>
+            <option value="طب الأسنان"></option>
+            <option value="الصيدلة"></option>
+            <option value="العلاج الطبيعي"></option>
+            <option value="التمريض"></option>
+            <option value="العلوم الصحية"></option>
+            <option value="التجارة"></option>
+            <option value="الألسن"></option>
+          </datalist>
+          <span class="msg" id="e-fac"></span>
         </div>
 
 
@@ -494,9 +477,9 @@
   <div class="p"><b id="barPrice">2,350</b> <span>جنيه للفرد</span></div>
   <a href="#book"><svg class="i"><use href="#i-arrow"/></svg> احجز دلوقتي</a>
 </div>
-<script src="8f282bb629.js"></script>
+<script src="70abc90563.js"></script>
 
-<script src="9bf55d2dab.js"></script>
+<script src="bfd5bbe119.js"></script>
 </body>
 </html>
 <script src="2fefea94cf.js"></script></script>
