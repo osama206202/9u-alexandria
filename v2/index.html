@@ -99,8 +99,10 @@ body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
 
 /* ---------- فريق الإعداد ---------- */
 .team-lead{ border-radius:var(--v2-r-lg); box-shadow:var(--v2-sh-sm); border:1px solid var(--v2-line); overflow:hidden; }
-.member{ border-radius:var(--v2-r-md); border:1px solid var(--v2-line); background:#fff; transition:transform .3s var(--v2-ease), box-shadow .3s var(--v2-ease); }
-.member:hover{ transform:translateY(-3px); box-shadow:var(--v2-sh-sm); }
+/* كروت الفريق: الخلفية تفضل غامقة زي القسم (النص أبيض)، والبورد راوند على الحاوية بس */
+.team-list{ border-radius:var(--v2-r-md); overflow:hidden; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.12); }
+.member{ background:rgba(255,255,255,.05); }
+.member:hover{ background:rgba(255,255,255,.1); }
 .avatar{ border-radius:14px; }
 
 /* ---------- البرنامج ---------- */
