@@ -98,7 +98,7 @@ h1,h2,h3,.sec-head h2,.hero h1,.tk-val,.pl-name{ font-family:var(--v3-display); 
   color:var(--v3-gold-soft); border-radius:999px; padding:6px 14px;
   font-size:12.5px; font-weight:600;
 }
-.hero-scrim{ background:linear-gradient(180deg,rgba(4,20,18,.15) 0%,rgba(4,20,18,.55) 55%,rgba(4,20,18,.94) 100%); }
+.hero-scrim{ background:linear-gradient(180deg,rgba(4,20,18,.62) 0%,rgba(4,20,18,.74) 42%,rgba(4,20,18,.95) 100%); }
 .hero-note span{ color:rgba(255,255,255,.72); font-size:13px; }
 .hero-note a, .hero-note .btn{ color:var(--v3-gold-soft); border-bottom:1px solid rgba(216,161,60,.5); }
 
@@ -373,6 +373,16 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
   body.v3-seq .hero-kicker, body.v3-seq .hero h1, body.v3-seq .hero-sub, body.v3-seq .hero-note{ opacity:1; transform:none; }
   .faq-list details[open] p{ animation:none; }
 }
+
+.mobile-bar{ background:#062420 !important; border-top:1px solid rgba(216,161,60,.32) !important; }
+.mobile-bar .p b, .mobile-bar .p span{ color:#fff !important; }
+.mobile-bar a{ background:var(--v3-gold) !important; color:#231703 !important; border-radius:999px !important; font-weight:700 !important; }
+.p9-card button, .p9-card .btn{ background:var(--v3-green) !important; color:#fff !important; border-radius:12px !important; }
+.tl3{ margin-top:30px; }
+.tl3 .place{ padding-bottom:30px !important; }
+.tl3 .place:last-child{ padding-bottom:6px !important; }
+.tl3 .place-num{ display:inline-block; font-family:var(--v3-text); font-size:12.5px; font-weight:600; letter-spacing:.2px; color:var(--v3-gold-soft) !important; margin-bottom:6px; }
+.tl3 .place h3{ margin:0 0 6px !important; }
 </style>
 </head>
 <body>
@@ -518,6 +528,14 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
 
     <!-- الصور التلاتة بتترسم من CONFIG.tease في السكريبت تحت -->
     <div class="places-grid" id="placesGrid"></div>
+    <div class="places-grid tl3" id="tl3">
+      <div class="place"><span class="place-num">01 · التجمع</span><h3>بنلتقي وبنتحرك</h3><p>مكان التجمع وميعاد التحرك بيتنزّلوا على جروب الواتساب قبل الرحلة، وبنمشي في الميعاد.</p></div>
+      <div class="place"><span class="place-num">02 · الطريق</span><h3>أتوبيس مريح وفريق ماسك المواعيد</h3><p>من أول دقيقة اليوم ماشي على خطة، ومفيش وقت بيضيع في «هنروح فين؟».</p></div>
+      <div class="place"><span class="place-num">03 · الصبح</span><h3>نوصل الإسكندرية</h3><p>نبدأ اليوم في أماكن جميلة وهوا نضيف، وألعاب وملاهي على حسب الخطة.</p></div>
+      <div class="place"><span class="place-num">04 · النهاردة كلها</span><h3>تصوير وفيديوهات للذكرى</h3><p>فريق الميديا بيصور اليوم كله، والفيديوهات بتنزل على صفحات التيم.</p></div>
+      <div class="place"><span class="place-num">05 · المفاجأة</span><h3>اللي مش بنقوله</h3><p>فيه حاجات في البرنامج مش هتتعرف غير يوم الرحلة نفسها. اللي بيحب يكتشف هيفهم ليه.</p></div>
+      <div class="place"><span class="place-num">06 · آخر اليوم</span><h3>نرجع</h3><p>يوم كامل من الصبح لآخر الليل، والرجوع مع نفس الفريق.</p></div>
+    </div>
   </div>
 </section>
 <section class="sec gallery" id="gallery">
@@ -904,7 +922,7 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
 <script src="20e94b631f.js"></script>
 
 <script src="4c50d81286.js"></script>
-<script src="3958d521fe.js"></script>
+<script src="1ca71f986e.js"></script>
 </body>
 </html>
 </script>
