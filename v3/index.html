@@ -2,7 +2,7 @@
 <html lang="ar-EG" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=800">
+<meta name="viewport" content="width=620">
 <title>رحلة الإسكندرية · 9U Team</title>
 <meta name="description" content="رحلة الإسكندرية — يوم واحد، والباقي مفاجأة. احجز تذكرتك دلوقتي.">
 <meta name="theme-color" content="#0C1720">
@@ -281,7 +281,7 @@ h1,h2,h3,.sec-head h2,.hero h1,.tk-val,.pl-name{ font-family:var(--v3-display); 
 }
 
 /* --- سطح المكتب: نفس العمود، بتقسيم أوسع --- */
-@media (min-width:760px){
+@media (min-width:600px){
   .hero-ticket{ grid-template-columns:1fr 1fr 1fr auto; }
   .tk-btn{ grid-column:auto; border-radius:0; padding:0 28px; }
   .inc-grid{ grid-template-columns:1fr 1fr; gap:40px; }
@@ -394,7 +394,7 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
 .credits p, .credits-in p, .foot .credits p{ color:rgba(255,255,255,.72) !important; }
 
 /* سطح المكتب: الصفحة بعرض الشاشة، مش عمود موبايل */
-@media (min-width:760px){
+@media (min-width:600px){
   html{ background:var(--v3-ink); }
   body{ width:auto !important; max-width:none !important; margin-inline:0 !important; box-shadow:none !important; min-height:100vh; }
   .nav{
@@ -425,7 +425,7 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
   .foot{ padding-block:56px; }
 }
 
-@media (min-width:760px){
+@media (min-width:600px){
   .hero-media, .hero-media video, .hero-canvas, .hero-media iframe{
     max-width:none !important; width:100% !important; height:100% !important;
     object-fit:cover !important; inset:0 !important; border-radius:0 !important;
@@ -445,7 +445,7 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
 
 /* شاشة موبايل بتشوف نسخة الديسكتوب: الارتفاع المنطقي بيبقى طويل جدًا، فبنقفل ارتفاع الهيرو
    والعارض على نفس نسبة الديسكتوب عشان التركيبة تفضل زي ما هي */
-@media (min-width:760px) and (min-height:1400px){
+@media (min-width:600px) and (min-height:1400px){
   .hero{ min-height:min(88vh, 820px); }
   .hero-inner{ padding-bottom:clamp(90px, 10vh, 150px); }
   .v3-viewer img{ max-height:min(86vh, 760px); }
@@ -989,8 +989,11 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
 <script src="f0d3147e0a.js"></script>
 
 <script src="4c50d81286.js"></script>
-<script src="1ca71f986e.js"></script>
+<script src="521320ebb9.js"></script>
+
+<!-- قاتل اللودر: بيقفل شاشة التحميل مهما حصل، من غير ما يعتمد على أي سكريبت تاني -->
+
 </body>
 </html>
-</script>
+<script>function toLatin(s){return String(s).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632);}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776);});}</script></script>
 <script>function setErr(k,t){var b=document.getElementById('f-'+k),m=document.getElementById('e-'+k);if(!b||!m)return;if(t){b.classList.add('err');m.textContent=t;}else{b.classList.remove('err');m.textContent='';}}</script></script>
