@@ -178,6 +178,30 @@ details p{ padding:0 6px 22px; }
 }
 @media (max-width:720px){ body{ padding-bottom:calc(70px + env(safe-area-inset-bottom)); } }
 
+
+/* ---------- تظبيطات تانية بعد أول مراجعة على الموبايل ---------- */
+.hero-scrim{
+  background:
+    linear-gradient(180deg,
+      rgba(8,16,22,.72) 0%,
+      rgba(8,16,22,.34) 24%,
+      rgba(8,16,22,.58) 46%,
+      rgba(8,16,22,.92) 70%,
+      rgba(8,16,22,.97) 100%),
+    radial-gradient(120% 70% at 84% 4%, rgba(239,169,58,.18), transparent 60%);
+}
+.hero-note{ border-radius:999px; padding:9px 16px; background:rgba(12,23,32,.45); }
+.places .kicker, .book .kicker, .faq .kicker{
+  background:rgba(10,74,69,.055);
+  border-color:rgba(10,74,69,.1);
+  color:var(--teal-2);
+}
+.tk-cell:nth-child(3){ align-items:flex-start; }
+@media (max-width:640px){
+  .tk-cell:nth-child(3){ align-items:center; text-align:center; }
+  .tk-cell:nth-child(3) .tk-lbl{ justify-content:center; }
+  .tk-val{ font-size:17px; }
+}
 </style>
 </head>
 <body>
