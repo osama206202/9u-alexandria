@@ -442,6 +442,14 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
   .hero-sub{ font-size:17.5px; max-width:50ch; }
   .hero-note{ margin-top:30px; }
 }
+
+/* شاشة موبايل بتشوف نسخة الديسكتوب: الارتفاع المنطقي بيبقى طويل جدًا، فبنقفل ارتفاع الهيرو
+   والعارض على نفس نسبة الديسكتوب عشان التركيبة تفضل زي ما هي */
+@media (min-width:900px) and (min-height:1400px){
+  .hero{ min-height:min(88vh, 820px); }
+  .hero-inner{ padding-bottom:clamp(90px, 10vh, 150px); }
+  .v3-viewer img{ max-height:min(86vh, 760px); }
+}
 </style>
 </head>
 <body>
