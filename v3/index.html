@@ -378,6 +378,7 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
 .mobile-bar .p b, .mobile-bar .p span{ color:#fff !important; }
 .mobile-bar a{ background:var(--v3-gold) !important; color:#231703 !important; border-radius:999px !important; font-weight:700 !important; }
 .p9-card button, .p9-card .btn{ background:var(--v3-green) !important; color:#fff !important; border-radius:12px !important; }
+#placesGrid:empty{ display:none; }
 .tl3{ margin-top:30px; }
 .tl3 .place{ padding-bottom:30px !important; }
 .tl3 .place:last-child{ padding-bottom:6px !important; }
@@ -431,6 +432,12 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
   }
   .hero-inner{ max-width:900px !important; }
   .hero h1{ font-size:clamp(40px,4.1vw,62px) !important; max-width:24ch; }
+  /* اللوجوهات المحروقة في كورنر الفيديو بتتقص بره الكادر */
+  .hero-media video{
+    width:139% !important; height:100% !important;
+    left:-13.9% !important; right:auto !important; top:0 !important; bottom:0 !important;
+    object-fit:cover !important;
+  }
   .hero h1 em{ font-size:clamp(20px,2vw,28px); }
   .hero-sub{ font-size:17.5px; max-width:50ch; }
   .hero-note{ margin-top:30px; }
@@ -575,7 +582,7 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
     <div class="sec-head rv">
       <span class="kicker"><svg class="i"><use href="#i-pin"/></svg> البرنامج</span>
       <h2>البرنامج؟ كله مفاجآت</h2>
-      <p>رايحين الإسكندرية، وده كل اللي هنقوله. هنعمل إيه هناك وتعرف عليه إمتى، كله هيبان يوم الرحلة.</p>
+      <p>رايحين الإسكندرية، وده كل اللي هنقوله: أماكن جميلة وهوا نضيف وألعاب وملاهي وتصوير فيديوهات للذكرى. الباقي هتعرفه يوم الرحلة.</p>
     </div>
 
     <!-- الصور التلاتة بتترسم من CONFIG.tease في السكريبت تحت -->
@@ -971,7 +978,7 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
   <div class="p"><b id="barPrice">—</b> <span>جنيه للفرد</span></div>
   <a href="#book"><svg class="i"><use href="#i-arrow"/></svg> احجز دلوقتي</a>
 </div>
-<script src="20e94b631f.js"></script>
+<script src="6962f37868.js"></script>
 
 <script src="4c50d81286.js"></script>
 <script src="1ca71f986e.js"></script>
