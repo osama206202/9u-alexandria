@@ -217,6 +217,42 @@ details p{ padding:0 6px 22px; }
 .pay-note span{ color:rgba(12,23,32,.7); }
 .form-ok span, .p9-note{ color:rgba(12,23,32,.7); }
 .credits p{ color:rgba(255,255,255,.6); }
+
+/* ---------- سطح المكتب: عمود موبايل، فالتقسيمات تبقى زي الموبايل ---------- */
+@media (min-width:900px){
+  .hero-ticket{ grid-template-columns:1fr 1fr; }
+  .tk-cell:nth-child(2n){ border-inline-end:0; }
+  .tk-cell:nth-child(3){ grid-column:1 / -1; border-inline-end:0; }
+  .tk-cell{ border-bottom:1px dashed var(--line); }
+  .tk-btn{ grid-column:1 / -1; padding:16px; }
+
+  .places-grid{ grid-template-columns:minmax(0,1fr); }
+  .place.big,.place.mid,.place.sm,.place.xs,.place.full,.place.half{ grid-column:1 / -1; }
+  .place.full .place-art{ aspect-ratio:16/9; }
+  .place.sm,.place.xs{ display:grid; grid-template-columns:minmax(0,1fr) 38%; grid-template-areas:"num art" "title art" "body art" "tags art"; align-items:start; gap:8px 18px; }
+  .place.sm .place-num,.place.xs .place-num{ grid-area:num; }
+  .place.sm h3,.place.xs h3{ grid-area:title; }
+  .place.sm .place-body,.place.xs .place-body{ grid-area:body; }
+  .place.sm .place-tags,.place.xs .place-tags{ grid-area:tags; }
+  .place.sm .place-art,.place.xs .place-art{ grid-area:art; margin-top:0; aspect-ratio:auto; height:100%; min-height:120px; }
+
+  .team-list{ grid-template-columns:1fr; }
+  .member{ flex-direction:row; align-items:flex-start; gap:12px; padding:15px 16px; }
+  .member b{ font-size:15px; }
+  .avatar{ width:40px; height:40px; font-size:13px; }
+
+  .days{ grid-template-columns:1fr; }
+  .q-grid{ grid-template-columns:1fr; }
+  .q:nth-child(2),.q:nth-child(3){ margin-top:0; }
+  .g-grid{ columns:1; }
+
+  .book-grid{ grid-template-columns:1fr; }
+  .book-gap{ display:none; }
+  .sum-card{ position:relative; order:-1; }
+  .form-row{ grid-template-columns:1fr; }
+
+  .p9-grid{ grid-template-columns:1fr; }
+}
 </style>
 </head>
 <body>
