@@ -1,0 +1,19 @@
+
+/* الدفع والتذكرة: شكل أشيك */
+.p9-paybox{ background:linear-gradient(160deg,#0A3733,#124f47); border-radius:22px; padding:18px;
+  margin:18px 0; box-shadow:0 24px 44px -28px rgba(10,55,51,.9); }
+.p9-paybox-h{ color:rgba(255,255,255,.72); font-size:13px; text-align:center; margin-bottom:8px; letter-spacing:.5px; }
+.p9-paybox .p9-wallet{ background:rgba(255,255,255,.08); border:1px dashed rgba(255,255,255,.38);
+  color:#fff; margin:4px 0 14px; text-shadow:0 1px 0 rgba(0,0,0,.25); }
+.p9-copy{ display:block; width:100%; padding:13px; border-radius:14px; border:0; cursor:pointer;
+  background:var(--gold,#E9B872); color:#0A3733; font-weight:800; font-size:15px; }
+.p9-copy:active{ transform:translateY(1px); }
+.p9-steps{ list-style:none; padding:0; margin:14px 0 6px; counter-reset:p9s; }
+.p9-steps li{ counter-increment:p9s; position:relative; padding-inline-start:36px; margin:12px 0; line-height:1.7; }
+.p9-steps li:before{ content:counter(p9s); position:absolute; inset-inline-start:0; top:2px; width:24px; height:24px;
+  border-radius:50%; background:var(--teal,#0A3733); color:#fff; font-size:13px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; }
+.p9-ticket{ border:1px solid var(--sand-2,#E3D2B4); background:linear-gradient(180deg,#fffdf8,#fff); }
+.p9-tcode{ font-family:var(--ff-num); font-size:clamp(22px,4vw,32px); letter-spacing:2px; color:var(--teal,#0A3733); }
+.nav-hot{ font-weight:800; color:var(--teal,#0A3733) !important; }
+@media (max-width:640px){ .p9-paybox{ padding:14px; } .p9-wallet{ letter-spacing:1px; } }
