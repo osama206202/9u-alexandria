@@ -423,6 +423,18 @@ body.v3-seq.v3-in .hero-note{ transition-delay:.42s; }
   .closing h2{ font-size:clamp(34px,4vw,56px); }
   .foot{ padding-block:56px; }
 }
+
+@media (min-width:900px){
+  .hero-media, .hero-media video, .hero-canvas, .hero-media iframe{
+    max-width:none !important; width:100% !important; height:100% !important;
+    object-fit:cover !important; inset:0 !important; border-radius:0 !important;
+  }
+  .hero-inner{ max-width:900px !important; }
+  .hero h1{ font-size:clamp(40px,4.1vw,62px) !important; max-width:24ch; }
+  .hero h1 em{ font-size:clamp(20px,2vw,28px); }
+  .hero-sub{ font-size:17.5px; max-width:50ch; }
+  .hero-note{ margin-top:30px; }
+}
 </style>
 </head>
 <body>
